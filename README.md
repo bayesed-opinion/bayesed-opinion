@@ -1,40 +1,28 @@
-# Hi, I'm Antareep
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/hero-dark.svg"><img src="assets/hero-light.svg" width="100%" alt="Antareep Ghosh. I build multi-agent AI and machine learning systems, then check whether they're right. The animation shows simulated points that rise together overall but fall inside each hidden group."></picture>
 
-I build multi-agent AI systems and applied machine learning projects, with a focus on output you can check: cited sources, calibrated probabilities and honest evaluation.
+<p align="center"><a href="https://artha-neeti.vercel.app">Try ArthaNeeti</a> &nbsp;·&nbsp; <a href="https://read-between-the-lines-rkpzkgwffh8qdz5tlq4uqv.streamlit.app/">Try the AI text detector</a> &nbsp;·&nbsp; <a href="https://sahakarya-pcmm.netlify.app">Visit Sahakarya</a></p>
 
-Based in Chennai, at the Sudha Gopalakrishnan Brain Centre. BS in Data Science and Applications, IIT Madras.
+## Selected work
 
-## Featured work
+<p align="center">
+<a href="https://github.com/23f2001127/firstpower-risk-suite"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/firstpower-dark.svg"><img src="assets/firstpower-light.svg" width="410" alt="FirstPower: six agents that predict whether a data center gets power on time. Average cost $16.48M, against $18.24M for the best simple rule and $20.76M for doing nothing, on 50 simulated test worlds."></picture></a>
+<a href="https://github.com/23f2001127/artha-neeti"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/artha-neeti-dark.svg"><img src="assets/artha-neeti-light.svg" width="410" alt="ArthaNeeti: agents research an Indian stock and return one cited report."></picture></a>
+<a href="https://github.com/23f2001127/read-between-the-lines"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/read-between-the-lines-dark.svg"><img src="assets/read-between-the-lines-light.svg" width="410" alt="Read Between the Lines: AI-written text detection. BERT 94.4%, LSTM 90.3%, logistic regression 82.5% test accuracy."></picture></a>
+<a href="https://github.com/23f2001127/business-entity-resolution"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/entity-resolution-dark.svg"><img src="assets/entity-resolution-light.svg" width="410" alt="Business Entity Resolution: macro F0.5 of 0.985 on held-out data and 0.976 on the public leaderboard."></picture></a>
+<a href="https://github.com/23f2001127/maritime-domain-awareness"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/maritime-dark.svg"><img src="assets/maritime-light.svg" width="410" alt="Maritime Domain Awareness: oil-spill segmentation, mean IoU 0.771 with a transformer against 0.709 with a U-Net."></picture></a>
+<a href="https://github.com/23f2001127/sahakarya-community-exchange"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/sahakarya-dark.svg"><img src="assets/sahakarya-light.svg" width="410" alt="Sahakarya: a Bengali and English exchange where a college and its neighbours share items, skills and handmade goods."></picture></a>
+</p>
 
-**[FirstPower](https://github.com/23f2001127/kaya2-ers)** · Kaya AI Grand Challenge, Edition 2 (Student division)\
-Six specialist agents, each its own MCP server, that estimate whether a data center will be energized on time, what a delay would cost, and which recovery actions to take. Runs locally on synthetic data with no API key.
+**Also building:** [Herodotus](https://github.com/23f2001127/herodotus-clinical-copilot), a clinical copilot back end that cites its sources (in progress, synthetic patients only), and [Bangla handwriting recognition](https://github.com/23f2001127/bangla-hcr-foundation-models), a study of how well vision foundation models read Bangla.
 
-**[ArthaNeeti](https://github.com/23f2001127/artha-neeti)** · [Live app](https://artha-neeti.vercel.app)\
-Equity research on NSE-listed companies. A LangGraph planner routes each question to specialist agents for market data, news and annual reports, then merges their findings into one cited report.
-
-**[Read Between the Lines](https://github.com/23f2001127/read-between-the-lines)** · [Live demo](https://read-between-the-lines-rkpzkgwffh8qdz5tlq4uqv.streamlit.app/)\
-Four approaches to detecting AI-written text, compared on accuracy, latency and size. Fine-tuned BERT reached 94.4% test accuracy, and a 0.15 MB logistic regression model (82.5%) beat a zero-shot 1.5B-parameter LLM (38.0%).
-
-**[Amazon ML Challenge 2026](https://github.com/23f2001127/amazon-ml-challenge-2026)** · Team Kernel Panic\
-Matches records that refer to the same business, using TF-IDF search to find candidates and two stages of LightGBM to choose between them. Scored 0.976 macro F0.5 on the public leaderboard.
-
-**[Maritime Monitoring](https://github.com/23f2001127/maritime-monitoring)** · Smart India Hackathon\
-Oil spill segmentation from satellite radar images, plus ship anomaly detection and path prediction from AIS tracking data. A transformer model raised mean segmentation IoU from 0.709 (ResNet34 U-Net) to 0.771.
-
-**[Sahakarya](https://github.com/23f2001127/sahakarya)** · [Live site](https://sahakarya-pcmm.netlify.app)\
-A bilingual (Bengali and English) community exchange where a college and its neighbourhood share items, skills and handmade products. Built with React, TypeScript and Supabase.
-
-**[Herodotus](https://github.com/23f2001127/Herodotus)** · In progress\
-Backend for a clinical copilot that aims to turn scattered medical records into source-cited context for doctors. Login, role-based access and document upload are in place, with search and a patient intake chatbot being built on FastAPI and pgvector. Uses synthetic patient data only.
-
-**[AI Cricket Strategy Engine](https://github.com/23f2001127/ipl-ai-strategy-engine)**\
-IPL win probability and bowling recommendations from 270,000+ deliveries. A PyTorch LSTM improved ROC-AUC from about 0.79 (logistic regression) to about 0.83.
-
-**[Meridian](https://github.com/24f2001283/Meridian)** · Team project\
-An AI procurement analyst platform built on Postgres and pgvector.
+**With a team:** [Meridian](https://github.com/23f2001127/meridian-procurement-intelligence), an AI analyst for procurement contracts and vendor risk.
 
 ## Tools
 
-- **Agents and LLMs:** LangGraph, LangChain, Model Context Protocol, RAG with pgvector
-- **Machine learning:** PyTorch, scikit-learn, Transformers
-- **Apps and infrastructure:** Python, FastAPI, Streamlit, React, Postgres, Docker
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/stack-dark.svg"><img src="assets/stack-light.svg" width="100%" alt="Tools: LangGraph, LangChain, MCP, PyTorch, Transformers, scikit-learn, Python, FastAPI, Postgres, Supabase, pandas, NumPy, TypeScript, React, Streamlit, Flask, Redis and Docker."></picture>
+
+## Activity
+
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/activity-dark.svg"><img src="assets/activity-light.svg" width="100%" alt="Contribution calendar for the last year, with totals and languages. Redrawn daily."></picture>
+
+<sub>Everything on this page is drawn by the scripts in <a href="build">build/</a>. The banner shows Simpson's paradox: the same points can point one way together and the opposite way inside each group.</sub>
