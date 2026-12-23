@@ -24,6 +24,9 @@ Oil spill segmentation from satellite radar images, plus ship anomaly detection 
 **[Sahakarya](https://github.com/23f2001127/sahakarya)** · [Live site](https://sahakarya-pcmm.netlify.app)\
 A bilingual (Bengali and English) community exchange where a college and its neighbourhood share items, skills and handmade products. Built with React, TypeScript and Supabase.
 
+**[Herodotus](https://github.com/23f2001127/Herodotus)** · In progress\
+Backend for a clinical copilot that aims to turn scattered medical records into source-cited context for doctors. Login, role-based access and document upload are in place, with search and a patient intake chatbot being built on FastAPI and pgvector. Uses synthetic patient data only.
+
 **[AI Cricket Strategy Engine](https://github.com/23f2001127/ipl-ai-strategy-engine)**\
 IPL win probability and bowling recommendations from 270,000+ deliveries. A PyTorch LSTM improved ROC-AUC from about 0.79 (logistic regression) to about 0.83.
 
