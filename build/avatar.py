@@ -1,17 +1,47 @@
-"""Profile picture: a hidden common cause (top) behind two linked effects."""
+"""Profile picture: level curves of a mixture of three Gaussians.
+
+Two peaks and a shoulder, the shape of a belief that has not settled yet.
+Needs numpy and Pillow.
+"""
+
+import numpy as np
+from PIL import Image, ImageFilter
 
 from svgkit import ASSETS
 
-SVG = """<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1000" width="1000" height="1000">
-<rect width="1000" height="1000" fill="#f3eee4"/>
-<g transform="translate(500 505) scale(1.2) translate(-500 -484)">
-<path d="M330 668H670" stroke="#59636e" stroke-width="26" stroke-linecap="round" stroke-dasharray="1 56" fill="none"/>
-<g stroke="#18202a" stroke-width="30" stroke-linecap="round" stroke-linejoin="round" fill="none">
-<path d="M456 382L342 552M331 482L336 561L411 536"/><path d="M544 382L658 552M669 482L664 561L589 536"/></g>
-<circle cx="500" cy="300" r="104" fill="#d9482b"/>
-<circle cx="268" cy="668" r="84" fill="#008e9a"/><circle cx="732" cy="668" r="84" fill="#5b5fc7"/>
-</g></svg>
-"""
+SIZE = 2000  # drawn at double size
+BACKGROUND = np.array([7, 9, 14], float)
+PEAK = np.array([255, 246, 226], float)
+STOPS = np.array([(20, 18, 46), (70, 44, 130), (168, 62, 140), (240, 96, 72), (255, 186, 104), (255, 246, 226)])
+# weight, mean x, mean y, spread x, spread y, correlation
+GAUSSIANS = ((1, -0.75, 0.55, 0.62, 0.95, 0.6), (0.95, 0.85, -0.45, 0.85, 0.55, -0.45), (0.5, 0.75, 1.15, 0.45, 0.4, 0.1))
+
+
+def main():
+    axis = np.linspace(-2.5, 2.5, SIZE)
+    x, y = np.meshgrid(axis, axis)
+    density = 0
+    for w, mx, my, sx, sy, r in GAUSSIANS:
+        u, v = (x - mx) / sx, (y - my) / sy
+        density = density + w * np.exp(-(u * u - 2 * r * u * v + v * v) / (2 * (1 - r * r)))
+
+    # The square root of the log keeps the rings evenly spaced out to the edge.
+    level = np.sqrt(np.clip(np.log(density.max()) - np.log(density + 1e-300), 0, None)) * 5.65
+    gy, gx = np.gradient(level)
+    distance = np.abs(level - np.round(level)) / (np.hypot(gx, gy) + 1e-9)
+    far = np.clip(level / 16.8, 0, 1)
+    line = np.clip(7.5 - 3.5 * far - distance, 0, 1) * (np.round(level) >= 1)
+    places = np.linspace(0, 1, len(STOPS))
+    colour = np.stack([np.interp(1 - far, places, STOPS[:, i]) for i in range(3)], -1)
+
+    core = np.exp(-(level / 0.55) ** 2)[..., None]
+    pixels = (BACKGROUND + (colour - BACKGROUND) * line[..., None]) * (1 - core) + PEAK * core
+    image = Image.fromarray(np.clip(pixels, 0, 255).astype("uint8"))
+    glow = np.asarray(image.filter(ImageFilter.GaussianBlur(SIZE / 70)), float)
+    lit = 255 - (255 - np.asarray(image, float)) * (255 - 0.7 * glow) / 255
+    Image.fromarray(np.clip(lit, 0, 255).astype("uint8")).resize((1000, 1000), Image.LANCZOS).save(
+        ASSETS / "avatar.png", optimize=True)
+
 
 if __name__ == "__main__":
-    (ASSETS / "avatar.svg").write_text(SVG, encoding="utf-8", newline="\n")
+    main()
