@@ -13,7 +13,7 @@ from datetime import date
 
 from svgkit import THEMES, save, svg, text, width
 
-W, H = 1200, 520
+W, H = 1200, 490
 NOT_CODE = {"Jupyter Notebook", "HTML", "CSS"}  # notebooks are mostly saved output
 QUERY = """query($login:String!){user(login:$login){
  contributionsCollection{contributionCalendar{totalContributions weeks{contributionDays{date contributionCount weekday}}}}
@@ -100,7 +100,7 @@ def main():
                 move = f'class="d" style="animation-delay:{delay:.2f}s,{2.5 + delay * 2:.2f}s"' if shade else ""
                 body.append(f'<rect {move} x="{x:.1f}" y="{y:.1f}" width="{size}" height="{size}" rx="3.5" fill="{c["cells"][shade]}"/>')
 
-        body.append(text(48, 378, "Code by language, public repositories (notebooks and markup left out)", 17, c["mute"]))
+        body.append(text(48, 378, "Languages", 17, c["mute"]))
         colours = [c["red"], c["teal"], c["gold"], c["mute"]]
         x, segments = 48.0, []
         for (name, share), colour in zip(shares, colours):
@@ -113,7 +113,6 @@ def main():
             label = f"{name} {share:.0%}"
             body.append(f'<circle cx="{x + 7}" cy="450" r="7" fill="{colour}"/>{text(x + 24, 456, label, 18, c["ink"])}')
             x += width(label, 18) + 62
-        body.append(text(W - 48, 490, "Redrawn daily from the GitHub API", 14, c["mute"], anchor="end"))
         desc = "; ".join(f"{v} {l}" for v, l in tiles)
         save("activity", theme, svg(W, H, "".join(body), "GitHub activity", desc, css))
     print("activity:", tiles, [(n, round(s, 2)) for n, s in shares])

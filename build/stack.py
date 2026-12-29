@@ -6,11 +6,11 @@ from svgkit import HERE, THEMES, save, svg, text
 
 W, H = 1200, 330
 GROUPS = [
-    ("Agents and models", "red", [("langgraph", "LangGraph"), ("langchain", "LangChain"), ("modelcontextprotocol", "MCP"),
+    ("Machine learning", "red", [("langgraph", "LangGraph"), ("langchain", "LangChain"), ("modelcontextprotocol", "MCP"),
                                   ("pytorch", "PyTorch"), ("huggingface", "Transformers"), ("scikitlearn", "scikit-learn")]),
-    ("Back end and data", "teal", [("python", "Python"), ("fastapi", "FastAPI"), ("postgresql", "Postgres"),
+    ("Backend and data", "teal", [("python", "Python"), ("fastapi", "FastAPI"), ("postgresql", "Postgres"),
                                    ("supabase", "Supabase"), ("pandas", "pandas"), ("numpy", "NumPy")]),
-    ("Front end and delivery", "violet", [("typescript", "TypeScript"), ("react", "React"), ("streamlit", "Streamlit"),
+    ("Web and deployment", "violet", [("typescript", "TypeScript"), ("react", "React"), ("streamlit", "Streamlit"),
                                           ("flask", "Flask"), ("redis", "Redis"), ("docker", "Docker")]),
 ]
 CSS = """
@@ -38,7 +38,7 @@ def main():
                 body.append(f'<g class="i" style="animation-delay:{0.12 * i + 0.1 * g:.2f}s">{icon(name, x, y, 30, c[colour])}'
                             f'{text(x + 44, y + 22, label, 19, c["ink"])}</g>')
         names = ", ".join(label for *_, tools in GROUPS for _, label in tools)
-        save("stack", theme, svg(W, H, "".join(body), "Tools I use", names, CSS))
+        save("stack", theme, svg(W, H, "".join(body), "Tools", names, CSS))
     print("stack ok")
 
 

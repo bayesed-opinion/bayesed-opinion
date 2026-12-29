@@ -44,9 +44,9 @@ def wire(c, colour, path, delay=0.0):
 
 
 def firstpower(c):
-    return bars(c, c["red"], "Average project cost, 50 simulated test worlds ($M)", [
-        ("FirstPower", 16.48, "16.48", True), ("Best simple rule", 18.24, "18.24", False),
-        ("Do nothing", 20.76, "20.76", False)], 20.76)
+    return bars(c, c["red"], "Mean project cost, 50 simulated scenarios ($M)", [
+        ("FirstPower", 16.48, "16.48", True), ("Best baseline", 18.24, "18.24", False),
+        ("No action", 20.76, "20.76", False)], 20.76)
 
 
 def arthaneeti(c):
@@ -65,12 +65,12 @@ def lines(c):
 
 
 def entity(c):
-    return bars(c, c["gold"], "Macro F0.5 (1.0 is perfect)", [
-        ("Held-out data", 0.985, "0.985", True), ("Public leaderboard", 0.976, "0.976", True)], 1.0, top=162)
+    return bars(c, c["gold"], "Macro F0.5", [
+        ("Held-out set", 0.985, "0.985", True), ("Public leaderboard", 0.976, "0.976", True)], 1.0, top=162)
 
 
 def maritime(c):
-    return bars(c, c["teal"], "Oil-spill segmentation, mean IoU (1.0 is perfect)", [
+    return bars(c, c["teal"], "Oil spill segmentation, mean IoU", [
         ("MiT-B2 transformer", 0.771, "0.771", True), ("ResNet34 U-Net", 0.709, "0.709", False)], 1.0, top=162)
 
 
@@ -85,12 +85,12 @@ def sahakarya(c):
 
 
 CARDS = {
-    "firstpower": ("FirstPower", "Six agents that predict whether a data center gets power on time, and what to do if not.", firstpower),
-    "artha-neeti": ("ArthaNeeti", "Agents research an Indian stock and return one report with a source for every claim.", arthaneeti),
-    "read-between-the-lines": ("Read Between the Lines", "Spotting AI-written text, and how much accuracy a tiny model gives up.", lines),
-    "entity-resolution": ("Business Entity Resolution", "Finding records that describe the same business. Built for the Amazon ML Challenge.", entity),
-    "maritime": ("Maritime Domain Awareness", "Oil spills from satellite radar, and unusual ship behaviour from tracking data.", maritime),
-    "sahakarya": ("Sahakarya", "A Bengali and English exchange where a college and its neighbours share things.", sahakarya),
+    "firstpower": ("FirstPower", "Multi-agent forecasting of power delivery delays for data centers", firstpower),
+    "artha-neeti": ("ArthaNeeti", "Multi-agent research on NSE-listed companies, returned as one cited report", arthaneeti),
+    "read-between-the-lines": ("Read Between the Lines", "AI-generated text detection with BERT, LSTM and logistic regression", lines),
+    "entity-resolution": ("Business Entity Resolution", "Matching duplicate business records at scale, Amazon ML Challenge 2026", entity),
+    "maritime": ("Maritime Domain Awareness", "Oil spill detection on SAR imagery and vessel anomaly detection on AIS tracks", maritime),
+    "sahakarya": ("Sahakarya", "Bengali and English platform for sharing items and skills around a college", sahakarya),
 }
 
 

@@ -1,8 +1,7 @@
 """The banner: a Simpson's paradox demo.
 
 Every point is simulated. Together they slope upwards; inside each hidden group
-they slope downwards. The correlations printed on the banner are calculated
-from the points that are drawn.
+they slope downwards. The r values are calculated from those points.
 """
 
 import numpy as np
@@ -61,16 +60,14 @@ def main():
         # Left: who this is.
         body += [
             text(56, 178, "Antareep Ghosh", 66, c["ink"], "serif", track=-0.012),
-            text(58, 228, "I build multi-agent AI and machine learning", 23, c["ink"]),
-            text(58, 260, "systems, then check whether they're right.", 23, c["ink"]),
+            text(58, 228, "Machine learning, multi-agent systems", 23, c["ink"]),
+            text(58, 260, "and computer vision", 23, c["ink"]),
             text(58, 322, "Data Science, IIT Madras", 17, c["mute"]),
             text(58, 348, "Sudha Gopalakrishnan Brain Centre, Chennai", 17, c["mute"]),
         ]
 
         # Right: the plot.
         body.append(f'<path d="M{left} {top}V{bottom}H{right}" fill="none" stroke="{c["edge"]}"/>')
-        body.append(text(right, bottom + 24, "X", 15, c["mute"], anchor="end"))
-        body.append(text(left - 12, top + 12, "Y", 15, c["mute"], anchor="end"))
 
         order = np.argsort(np.argsort(everything[:, 0]))
         index = 0
@@ -94,15 +91,13 @@ def main():
                         f'stroke-width="3" stroke-linecap="round"/></g>')
 
         lows = sorted(r for *_, r in inner)
-        body.append(f'<g class="a">{text(left + 18, top + 16, f"All points: r = +{r_all:.2f}", 18, c["ink"], "bold")}'
-                    f'{text(left + 18, top + 40, "More X, more Y. Case closed?", 16, c["mute"])}</g>')
-        body.append(f'<g class="g">{text(left + 18, top + 16, f"Within groups: r = {lows[0]:.2f} to {lows[-1]:.2f}".replace("-", "−"), 18, c["ink"], "bold")}'
-                    f'{text(left + 18, top + 40, "Same points. Opposite answer.", 16, c["mute"])}</g>')
-        body.append(text(right, H - 26, "Simulated data: Simpson's paradox", 13, c["mute"], anchor="end"))
+        body.append(f'<g class="a">{text(left + 18, top + 42, f"r = {r_all:.2f}", 17, c["mute"])}</g>')
+        body.append(f'<g class="g">{text(left + 18, top + 42, "r = " + ", ".join(f"{r:.2f}" for *_, r in inner).replace("-", "−"), 17, c["mute"])}</g>')
+        body.append(text(left + 18, top + 16, "Simpson's paradox", 18, c["ink"], "bold"))
 
         desc = (f"A scatter plot of simulated points. Together they correlate at {r_all:.2f}, but inside each of three "
                 f"groups the correlation is negative, from {lows[0]:.2f} to {lows[-1]:.2f}.")
-        save("hero", theme, svg(W, H, "".join(body), "Antareep Ghosh: correlation is not causation", desc, css))
+        save("hero", theme, svg(W, H, "".join(body), "Antareep Ghosh", desc, css))
     print(f"hero: r_all={r_all:.2f}, within={[round(r, 2) for *_, r in inner]}")
 
 
